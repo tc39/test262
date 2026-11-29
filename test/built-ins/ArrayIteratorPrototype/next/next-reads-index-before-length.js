@@ -40,3 +40,4 @@ iterator = Array.prototype.keys.call(arrayLike);
 var outerKey = iterator.next().value;
 assert.sameValue(nestedKey, 0, "the nested call reads index 0");
 assert.sameValue(outerKey, 0, "the outer call uses the index it read before getting the length");
+assert.sameValue(iterator.next().value, 1, "the outer call always sets the next index to index + 1");
