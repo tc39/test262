@@ -72,6 +72,6 @@ testWithTypedArrayConstructors(function(TA, makeCtorArg) {
 
   var result = sample.set(src, 1);
 
-  assert(compareArray(sample, expected[TA.name]), sample);
-  assert.sameValue(result, undefined, "returns undefined");
+  assert.compareArray(sample, expected[TA.name]);
+  assert.sameValue(result, undefined, "sample.set(...) return value");
 }, null, null, ["immutable"]);
