@@ -2,6 +2,8 @@
 // This code is governed by the BSD license found in the LICENSE file.
 
 /*---
+flags: [async]
+includes: [asyncHelpers.js]
 description: |
   pending
 esid: pending
@@ -35,10 +37,11 @@ f2(10);
 
 // now observe gen's call object (which should have been put)
 
-$262.gc();
-assert.sameValue(foo(), 10);
-$262.gc();
-assert.sameValue(foo(), 11);
-$262.gc();
-assert.sameValue(foo(), 12);
-
+asyncTest(async function() {
+  await $262.gc();
+  assert.sameValue(foo(), 10);
+  await $262.gc();
+  assert.sameValue(foo(), 11);
+  await $262.gc();
+  assert.sameValue(foo(), 12);
+});
