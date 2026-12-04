@@ -4,6 +4,8 @@
  */
 
 /*---
+flags: [async]
+includes: [asyncHelpers.js]
 description: |
   js weak maps
 info: bugzilla.mozilla.org/show_bug.cgi?id=547941
@@ -11,9 +13,9 @@ esid: pending
 features: [host-gc-required]
 ---*/
 
-test();
+asyncTest(test);
 
-function test()
+async function test()
 {
     function check(fun) {
         assert.sameValue(fun(), true);
@@ -33,7 +35,9 @@ function test()
     check(() => typeof map.get({}) == "undefined");
     check(() => map.get({}, "foo") == undefined);
 
-    $262.gc(); $262.gc(); $262.gc();
+    await $262.gc();
+    await $262.gc();
+    await $262.gc();
 
     check(() => map.get(key) == 42);
     check(() => map.delete(key) == true);
@@ -46,7 +50,9 @@ function test()
 
     var value = { };
     check(() => map.set(new Object(), value) === map);
-    $262.gc(); $262.gc(); $262.gc();
+    await $262.gc();
+    await $262.gc();
+    await $262.gc();
 
     check(() => map.has("non-object key") == false);
     check(() => map.has() == false);

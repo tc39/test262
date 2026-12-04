@@ -4,6 +4,8 @@
  */
 
 /*---
+flags: [async]
+includes: [asyncHelpers.js]
 description: |
   Don't mishandle deletion of a property from the internal iterator created for a for-in loop, when a gc occurs just after it
 info: bugzilla.mozilla.org/show_bug.cgi?id=1462939
@@ -11,7 +13,7 @@ esid: pending
 features: [host-gc-required]
 ---*/
 
-function testOneDeletion()
+async function testOneDeletion()
 {
   var o = {
     p: 1,
@@ -21,13 +23,12 @@ function testOneDeletion()
 
   for (var i in o)
   {
-    $262.gc();
+    await $262.gc();
     delete o.s;
   }
 }
-testOneDeletion();
 
-function testTwoDeletions()
+async function testTwoDeletions()
 {
   var o = {
     p: 1,
@@ -38,14 +39,13 @@ function testTwoDeletions()
 
   for (var i in o)
   {
-    $262.gc();
+    await $262.gc();
     delete o.t;
     delete o.s;
   }
 }
-testTwoDeletions();
 
-function testThreeDeletions()
+async function testThreeDeletions()
 {
   var o = {
     p: 1,
@@ -57,10 +57,15 @@ function testThreeDeletions()
 
   for (var i in o)
   {
-    $262.gc();
+    await $262.gc();
     delete o.x;
     delete o.t;
     delete o.s;
   }
 }
-testThreeDeletions();
+
+asyncTest(async function() {
+  await testOneDeletion();
+  await testTwoDeletions();
+  await testThreeDeletions();
+});

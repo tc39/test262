@@ -4,7 +4,8 @@
  */
 
 /*---
-includes: [detachArrayBuffer.js]
+flags: [async]
+includes: [asyncHelpers.js, detachArrayBuffer.js]
 description: |
   ArrayBuffer.prototype.slice shouldn't misbehave horribly if index-argument conversion detaches the ArrayBuffer being sliced
 info: bugzilla.mozilla.org/show_bug.cgi?id=991981
@@ -12,8 +13,9 @@ esid: pending
 features: [host-gc-required]
 ---*/
 
-function testStart()
+async function testStart()
 {
+  var gcPromise;
   var ab = new ArrayBuffer(0x1000);
 
   var start =
@@ -21,7 +23,10 @@ function testStart()
       valueOf: function()
       {
         $DETACHBUFFER(ab);
-        $262.gc();
+        // Coercion must return synchronously; await GC after the operation.
+        gcPromise = (async function() {
+          await $262.gc();
+        })();
         return 0x800;
       }
     };
@@ -29,12 +34,13 @@ function testStart()
   assert.throws(TypeError, function() {
     ab.slice(start);
   }, "start weirdness should have thrown");
+  await gcPromise;
   assert.sameValue(ab.byteLength, 0, "detaching should work for start weirdness");
 }
-testStart();
 
-function testEnd()
+async function testEnd()
 {
+  var gcPromise;
   var ab = new ArrayBuffer(0x1000);
 
   var end =
@@ -42,7 +48,10 @@ function testEnd()
       valueOf: function()
       {
         $DETACHBUFFER(ab);
-        $262.gc();
+        // Coercion must return synchronously; await GC after the operation.
+        gcPromise = (async function() {
+          await $262.gc();
+        })();
         return 0x1000;
       }
     };
@@ -50,6 +59,11 @@ function testEnd()
   assert.throws(TypeError, function() {
     ab.slice(0x800, end);
   }, "byteLength weirdness should have thrown");
+  await gcPromise;
   assert.sameValue(ab.byteLength, 0, "detaching should work for byteLength weirdness");
 }
-testEnd();
+
+asyncTest(async function() {
+  await testStart();
+  await testEnd();
+});

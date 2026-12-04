@@ -4,7 +4,8 @@
  */
 
 /*---
-includes: [detachArrayBuffer.js]
+flags: [async]
+includes: [asyncHelpers.js, detachArrayBuffer.js]
 description: |
   DataView.prototype.set* methods shouldn't misbehave horribly if index-argument conversion detaches the ArrayBuffer being modified
 info: bugzilla.mozilla.org/show_bug.cgi?id=991981
@@ -12,8 +13,9 @@ esid: pending
 features: [host-gc-required]
 ---*/
 
-function testIndex()
+async function testIndex()
 {
+  var gcPromise;
   var ab = new ArrayBuffer(0x1000);
 
   var dv = new DataView(ab);
@@ -23,7 +25,10 @@ function testIndex()
       valueOf: function()
       {
         $DETACHBUFFER(ab);
-        $262.gc();
+        // Coercion must return synchronously; await GC after the operation.
+        gcPromise = (async function() {
+          await $262.gc();
+        })();
         return 0xFFF;
       }
     };
@@ -31,12 +36,13 @@ function testIndex()
   assert.throws(TypeError, function() {
     dv.setUint8(start, 0x42);
   });
+  await gcPromise;
   assert.sameValue(ab.byteLength, 0, "should have been detached correctly");
 }
-testIndex();
 
-function testValue()
+async function testValue()
 {
+  var gcPromise;
   var ab = new ArrayBuffer(0x100000);
 
   var dv = new DataView(ab);
@@ -46,7 +52,10 @@ function testValue()
       valueOf: function()
       {
         $DETACHBUFFER(ab);
-        $262.gc();
+        // Coercion must return synchronously; await GC after the operation.
+        gcPromise = (async function() {
+          await $262.gc();
+        })();
         return 0x42;
       }
     };
@@ -54,6 +63,11 @@ function testValue()
   assert.throws(TypeError, function() {
     dv.setUint8(0xFFFFF, value);
   });
+  await gcPromise;
   assert.sameValue(ab.byteLength, 0, "should have been detached correctly");
 }
-testValue();
+
+asyncTest(async function() {
+  await testIndex();
+  await testValue();
+});
