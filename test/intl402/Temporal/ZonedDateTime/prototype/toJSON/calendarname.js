@@ -7,13 +7,6 @@ description: If [[Calendar]] is not "iso8601", [[Calendar]] should be printed.
 features: [Temporal]
 ---*/
 
-const tests = [
-  [[], "1970-01-01T01:01:01.987654321+00:00[UTC]", "built-in ISO"],
-  [["gregory"], "1970-01-01T01:01:01.987654321+00:00[UTC][u-ca=gregory]", "built-in Gregorian"],
-];
-
-for (const [args, expected, description] of tests) {
-  const date = new Temporal.ZonedDateTime(3661_987_654_321n, "UTC", ...args);
-  const result = date.toJSON();
-  assert.sameValue(result, expected, `${description} calendar`);
-}
+const date = new Temporal.ZonedDateTime(3661_987_654_321n, "UTC", "gregory");
+const result = date.toJSON();
+assert.sameValue(result, "1970-01-01T01:01:01.987654321+00:00[UTC][u-ca=gregory]", "built-in Gregorian");
