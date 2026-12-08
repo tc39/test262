@@ -23,8 +23,18 @@ const calendarsWithEras = [
   "roc",
 ];
 
+const calendarsWithoutEras = [
+  "chinese",
+  "dangi",
+];
+
 calendarsWithEras.forEach((calendar) => {
   assert.throws(TypeError,
     () => Temporal.ZonedDateTime.from({ year: 2000, month: 1, day: 1, era: "", timeZone: "UTC", calendar }),
     `missing eraYear with era present in calendar ${calendar}`);
+});
+
+calendarsWithoutEras.forEach((calendar) => {
+  const result = Temporal.ZonedDateTime.from({ year: 2000, month: 1, day: 1, era: "", timeZone: "UTC", calendar });
+  assert.sameValue(result instanceof Temporal.ZonedDateTime, true, `era should be ignored for calendar ${calendar}`);
 });
