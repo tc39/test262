@@ -34,6 +34,7 @@ a: b: for (i = 0; i < 3; i++) {
     count++;
     if (j == 1) continue a;
     continue c;
+    throw new Test262Error("unreachable");
   }
 }
 assert.sameValue(count, 6, "continue to the first label of each of two nested label sets");
