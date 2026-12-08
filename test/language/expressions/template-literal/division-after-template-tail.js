@@ -6,15 +6,6 @@ esid: sec-ecmascript-language-lexical-grammar
 description: >
   A `/` after a TemplateTail is a division operator, and a `/` after a
   TemplateHead or TemplateMiddle starts a regular expression
-info: |
-  The InputElementRegExpOrTemplateTail goal is used in syntactic grammar
-  contexts where a RegularExpressionLiteral, a TemplateMiddle, or a
-  TemplateTail is permitted. [...] In all other contexts, InputElementDiv is
-  used as the lexical goal symbol.
-
-  A TemplateLiteral is a PrimaryExpression, so it may be followed by `/` as a
-  MultiplicativeOperator but not by a RegularExpressionLiteral. An Expression
-  follows a TemplateHead or a TemplateMiddle.
 ---*/
 
 var a = `4${0}` / 2;

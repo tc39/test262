@@ -6,15 +6,6 @@ esid: sec-arrow-function-definitions
 description: >
   A template literal followed by `/` in a default parameter value of an arrow
   function
-info: |
-  ArrowParameters[Yield, Await] :
-    BindingIdentifier[?Yield, ?Await]
-    CoverParenthesizedExpressionAndArrowParameterList[?Yield, ?Await]
-
-  A TemplateLiteral is a PrimaryExpression, so it may be followed by `/` as a
-  MultiplicativeOperator but not by a RegularExpressionLiteral. An Expression
-  follows a TemplateHead or a TemplateMiddle, so a `/` there starts a
-  RegularExpressionLiteral.
 ---*/
 
 var f1 = (a = `8` / 2) => a;

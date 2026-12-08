@@ -5,14 +5,6 @@
 esid: sec-ecmascript-language-lexical-grammar
 description: >
   A `/` after a NoSubstitutionTemplate is a division operator
-info: |
-  The InputElementRegExp goal symbol is used in all syntactic grammar contexts
-  where a RegularExpressionLiteral is permitted but neither a TemplateMiddle,
-  nor a TemplateTail is permitted. [...] In all other contexts, InputElementDiv
-  is used as the lexical goal symbol.
-
-  A TemplateLiteral is a PrimaryExpression, so it may be followed by `/` as a
-  MultiplicativeOperator but not by a RegularExpressionLiteral.
 ---*/
 
 var a = `8` / 2;
