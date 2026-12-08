@@ -18,6 +18,7 @@ info: |
      d. If result.[[Value]] is not empty, set iterationResult to result.[[Value]].
      e. Perform ? CreatePerIterationEnvironment(perIterationBindings).
      [...]
+includes: [compareArray.js]
 features: [let]
 ---*/
 
@@ -26,14 +27,14 @@ for (let i = 0; i < 3; i++) {
   probes.push(function() { return i; });
   continue;
 }
-assert.sameValue(probes.map(function(f) { return f(); }).join(), "0,1,2", "unlabelled continue");
+assert.compareArray(probes.map(function(f) { return f(); }), [0, 1, 2], "unlabelled continue");
 
 probes = [];
 label: for (let i = 0; i < 3; i++) {
   probes.push(function() { return i; });
   continue label;
 }
-assert.sameValue(probes.map(function(f) { return f(); }).join(), "0,1,2", "labelled continue");
+assert.compareArray(probes.map(function(f) { return f(); }), [0, 1, 2], "labelled continue");
 
 probes = [];
 for (let i = 0; i < 2; ) {
@@ -41,7 +42,7 @@ for (let i = 0; i < 2; ) {
   i++;
   continue;
 }
-assert.sameValue(probes.map(function(f) { return f(); }).join(), "1,2", "binding updated in the body before continue");
+assert.compareArray(probes.map(function(f) { return f(); }), [1, 2], "binding updated in the body before continue");
 
 probes = [];
 for (let i = 0; i < 3; i++) {
@@ -52,11 +53,18 @@ for (let i = 0; i < 3; i++) {
     probes.push(function() { return "f" + i; });
   }
 }
-assert.sameValue(probes.map(function(f) { return f(); }).join(), "0,f0,1,f1,2,f2", "continue in try with finally");
+assert.compareArray(probes.map(function(f) { return f(); }), [0, "f0", 1, "f1", 2, "f2"], "continue in try with finally");
 
 probes = [];
 for (let i = 0; i < 4; i++) {
   if (i % 2) continue;
   probes.push(function() { return i; });
 }
-assert.sameValue(probes.map(function(f) { return f(); }).join(), "0,2", "conditional continue");
+assert.compareArray(probes.map(function(f) { return f(); }), [0, 2], "conditional continue: skip probe");
+
+probes = [];
+for (let i = 0; i < 4; i++) {
+  probes.push(function() { return i; });
+  if (i % 2) continue;
+}
+assert.compareArray(probes.map(function(f) { return f(); }), [0, 1, 2, 3], "conditional continue: always probe");

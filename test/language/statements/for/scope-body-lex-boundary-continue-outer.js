@@ -17,6 +17,7 @@ info: |
      d. If result.[[Value]] is not empty, set iterationResult to result.[[Value]].
      e. Perform ? CreatePerIterationEnvironment(perIterationBindings).
      [...]
+includes: [compareArray.js]
 features: [let]
 ---*/
 
@@ -27,7 +28,7 @@ outer: for (let i = 0; i < 3; i++) {
     probes.push(function() { return i + ":" + j; });
   }
 }
-assert.sameValue(
-  probes.map(function(f) { return f(); }).join(),
-  "0:0,1:0,1:1,2:0,2:1,2:2"
+assert.compareArray(
+  probes.map(function(f) { return f(); }),
+  ["0:0", "1:0", "1:1", "2:0", "2:1", "2:2"]
 );
