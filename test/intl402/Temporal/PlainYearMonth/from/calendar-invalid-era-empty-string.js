@@ -1,0 +1,30 @@
+// Copyright (C) 2026 Peter Lafreniere. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*---
+esid: sec-temporal.plainyearmonth.from
+description: TypeError thrown if era is the empty string and eraYear is absent
+features: [Temporal, Intl.Era-monthcode]
+---*/
+
+const calendarsWithEras = [
+  "buddhist",
+  "coptic",
+  "ethioaa",
+  "ethiopic",
+  "gregory",
+  "hebrew",
+  "indian",
+  "islamic-civil",
+  "islamic-tbla",
+  "islamic-umalqura",
+  "japanese",
+  "persian",
+  "roc",
+];
+
+calendarsWithEras.forEach((calendar) => {
+  assert.throws(TypeError,
+    () => Temporal.PlainYearMonth.from({ year: 2000, month: 1, era: "", calendar }),
+    `missing eraYear with era present in calendar ${calendar}`);
+});
