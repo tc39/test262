@@ -1224,7 +1224,7 @@ var TemporalHelpers = {
         "0000",             // 0 is neither a month nor a day
         "00-00",            //   ditto
         "1200",             // 0 is not a day
-        "2020-0101",        // Incorrect date separators
+        "2020-0101",        // Trailing digits after YearMonth 2020-01
       ];
     },
 
