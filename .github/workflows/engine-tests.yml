@@ -63,6 +63,8 @@ jobs:
 
       - name: Install engine
         run: ./node_modules/.bin/esvu install ${{ matrix.engine.hostType }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run changed tests
         run: |
@@ -74,7 +76,14 @@ jobs:
             --hostArgs="${{ matrix.engine.hostArgs }}" \
             --reporter json \
             -- ${{ needs.changed-tests.outputs.all_changed_files }} \
-            > "results-${{ matrix.engine.key }}.json"
+            | jq 'map({relative, scenario, result})' \
+            | tee "results-${{ matrix.engine.key }}.json" \
+            | jq -r '
+                map(
+                  "\n\(if .result.pass then "PASS" else "FAIL" end) \(.relative) [\(.scenario)]\(if .result.pass then "" else "\n\(.result.message)" end)"
+                )
+                | .[]
+              '
 
       - name: Upload results
         if: always()
