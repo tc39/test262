@@ -63,6 +63,8 @@ jobs:
 
       - name: Install engine
         run: ./node_modules/.bin/esvu install ${{ matrix.engine.hostType }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run changed tests
         run: |
