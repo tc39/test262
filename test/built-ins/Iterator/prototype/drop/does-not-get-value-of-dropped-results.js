@@ -19,8 +19,7 @@ info: |
       i. Let value be ? IteratorStepValue(iterated).
       [...]
 includes: [compareArray.js]
-features: [iterator-helpers]
-flags: []
+features: [iterator-helpers, class]
 ---*/
 let valueGets = [];
 
