@@ -4,6 +4,8 @@
  */
 
 /*---
+flags: [async]
+includes: [asyncHelpers.js]
 description: |
   Properly handle GC of a dictionary accessor property whose [[Get]] or [[Set]] has been changed to |undefined|
 info: bugzilla.mozilla.org/show_bug.cgi?id=1082662
@@ -11,7 +13,7 @@ esid: pending
 features: [host-gc-required]
 ---*/
 
-function test(field)
+async function test(field)
 {
   function inner()
   {
@@ -34,8 +36,10 @@ function test(field)
   }
 
   inner();
-  $262.gc(); // In unfixed code, this crashes trying to mark a null [[field]].
+  await $262.gc(); // In unfixed code, this crashes trying to mark a null [[field]].
 }
 
-test("get");
-test("set");
+asyncTest(async function() {
+  await test("get");
+  await test("set");
+});

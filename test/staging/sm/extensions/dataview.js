@@ -4,6 +4,8 @@
  */
 
 /*---
+flags: [async]
+includes: [asyncHelpers.js]
 description: |
   DataView tests
 info: bugzilla.mozilla.org/show_bug.cgi?id=575688
@@ -11,7 +13,7 @@ esid: pending
 features: [host-gc-required]
 ---*/
 
-function test(sharedMem) {
+async function test(sharedMem) {
     function checkThrow(fun, type) {
         assert.throws(type, fun);
     }
@@ -1591,7 +1593,7 @@ function test(sharedMem) {
     var ab = new ArrayBuffer(4);
     var dv = new DataView(ab);
     dv = 1;
-    $262.gc();
+    await $262.gc();
 
     // Bug 1438569.
     dv = new DataView(new ArrayBuffer(20 * 1024 * 1024));
@@ -1610,7 +1612,9 @@ function test(sharedMem) {
 
 }
 
-test(false);
+asyncTest(async () => {
+    await test(false);
 
-if (this.SharedArrayBuffer)
-    test(true);
+    if (this.SharedArrayBuffer)
+        await test(true);
+});
