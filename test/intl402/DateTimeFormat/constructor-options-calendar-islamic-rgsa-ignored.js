@@ -11,6 +11,7 @@ features: [Intl.Era-monthcode]
 ---*/
 
 const defaultOptions = new Intl.DateTimeFormat("en").resolvedOptions();
+assert.notSameValue(defaultOptions.calendar, "islamic-rgsa", "Precondition failed");
 
 const option = new Intl.DateTimeFormat("en", { calendar: "islamic-rgsa" }).resolvedOptions();
 assert.sameValue(option.calendar, defaultOptions.calendar, "'islamic-rgsa' calendar option is ignored");
