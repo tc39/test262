@@ -56,8 +56,8 @@ esid: reference to spec section, e.g. "sec-well-known-symbols"
 description: >
     brief description, e.g. "Non-numeric input must be rejected with a TypeError"
 info: |
-    verbose test description, multiple lines OK.
-    (info should contain relevant, direct quotes from ECMAScript if possible)
+    verbose test description, multiple lines OK, usually direct quotes from ECMAScript.
+    Not generally encouraged in new tests.
     For example:
 
     String.fromCodePoint ( ..._codePoints_ )
@@ -144,7 +144,9 @@ When writing a new test for a Stage 3+ spec not yet published on the draft, the 
 
 This allows a long, free-form comment. The comment is almost always a direct
 quote from ECMAScript. It is used to indicate the observable being tested
-within the file.
+within the file. Its use is not encouraged in new tests except where the content
+is deemed important for understanding them (and even then, be mindful that it is
+unlikely to be updated for editorial changes of upstream specification text).
 
 For example:
 
@@ -290,6 +292,7 @@ Function | Purpose
 `assert.sameValue(actual, expected, message)` | throw a new Test262Error instance if the first two arguments are not [the same value](https://tc39.github.io/ecma262/#sec-samevalue); accepts an optional string message explaining the scenario and what should have happened
 `assert.notSameValue(actual, unexpected, message)` | throw a new Test262Error instance if the first two arguments are [the same value](https://tc39.github.io/ecma262/#sec-samevalue); accepts an optional string message explaining the scenario and what should have happened
 `assert.throws(expectedErrorConstructor, fn, message)` | throw a new Test262Error instance if the provided function does not throw an error or if the constructor of the value thrown does not match the provided constructor; accepts an optional string message explaining the scenario and what should have happened
+`assert.compareArray(actual, expected, message)` | throw a new Test262Error instance if the first two arguments have differing `length` or there is an array index less than that length at which their respective elements are not [the same value](https://tc39.github.io/ecma262/#sec-samevalue); accepts an optional string message explaining the scenario and what should have happened
 `$DONOTEVALUATE()` | throw an exception if the code gets evaluated. This may only be used in [negative test cases for parsing errors](#handling-errors-and-negative-test-cases).
 `throw "Test262: This statement should not be evaluated.";` | throw an exception if the code gets evaluated. Use this if the test file has the `raw` flag and it's a negative test case for parsing error.
 
@@ -390,7 +393,9 @@ asyncTest(async function() {
 
 ## A Note on Python-based tools
 
-This project's internal tooling is built with Python. Contributors seeking to interact with these tools should begin by installing [Python version 2](https://www.python.org/) and [PIP](https://pypi.org/project/pip/). This guide includes instructions for installing packages using PIP directly, but contributors are welcomed to use utilities such as [virtualenv](https://pypi.org/project/virtualenv/), [pyenv](https://github.com/pyenv/pyenv), or [pipenv](https://pypi.org/project/pipenv/) should they have more advanced package management needs.
+This project's internal tooling is built with Python. Contributors seeking to interact with these tools should begin by installing [Python 3](https://www.python.org/) and [pip](https://pypi.org/project/pip/). This guide includes instructions for installing packages using PIP directly, but contributors are welcomed to use utilities such as [virtualenv](https://pypi.org/project/virtualenv/), [pyenv](https://github.com/pyenv/pyenv), or [pipenv](https://pypi.org/project/pipenv/) should they have more advanced package management needs.
+
+Some older scripts that are no longer in active use require Python 2.
 
 ## Linting
 
@@ -470,7 +475,9 @@ Tests expressed with this convention are built automatically following the sourc
 - [Hermes](https://github.com/facebook/hermes/issues/new?labels%5B%5D=need+triage&labels%5B%5D=bug&template=01_bug_report.md&title=)
 - [JavaScriptCore](https://bugs.webkit.org/enter_bug.cgi?product=WebKit&component=JavaScriptCore)
 - [Kiesel](https://codeberg.org/kiesel-js/kiesel/issues/new)
+- [Ladybird LibJS](https://github.com/LadybirdBrowser/ladybird/issues/new?template=bug_report.yml)
 - [Moddable XS](https://github.com/Moddable-OpenSource/moddable/issues/new?assignees=&labels=&template=bug_report.md&title=)
 - [QuickJS](https://github.com/bellard/quickjs/issues/new)
+- [QuickJS-NG](https://github.com/quickjs-ng/quickjs/issues/new)
 - [SpiderMonkey](https://bugzilla.mozilla.org/enter_bug.cgi?product=Core&component=JavaScript%20Engine)
 - [V8](https://bugs.chromium.org/p/v8/issues/entry)

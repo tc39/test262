@@ -50,6 +50,12 @@ const invalidStrings = [
   // valid, but outside the supported range:
   "-999999-01-01",
   "+999999-01-01",
+  // non-matching separators
+  "2020-0101",
+  "202001-01",
+  // Invalid time zone annotation (ignored but must be well-formed)
+  "2025-01-01[?]",
+  "2025-01-01[Bad/IANA/00]",
 ];
 for (const arg of invalidStrings) {
   assert.throws(
