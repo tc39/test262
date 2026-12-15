@@ -2,7 +2,8 @@
 // This code is governed by the BSD license found in the LICENSE file.
 
 /*---
-description: `\A`, `\z`, and `\Z` cannot be quantified in v-mode
+description: >
+  `\A`, `\z`, and `\Z` cannot be quantified in v-mode
 esid: sec-patterns
 features: [regexp-buffer-boundaries]
 ---*/
