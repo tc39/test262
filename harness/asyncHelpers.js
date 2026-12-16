@@ -8,14 +8,14 @@ defines: [asyncTest, assert.throwsAsync]
 
 /**
  * Defines the **sole** asynchronous test of a file.
- * @see {@link ../docs/rfcs/async-helpers.md} for background.
+ * @see {@link ../rfcs/async-helpers.md} for background.
  *
  * @param {Function} testFunc a callback whose returned promise indicates test results
  *   (fulfillment for success, rejection for failure)
  * @returns {void}
  */
 function asyncTest(testFunc) {
-  if (!Object.prototype.hasOwnProperty.call(globalThis, "$DONE")) {
+  if (typeof $DONE !== "function") {
     throw new Test262Error("asyncTest called without async flag");
   }
   if (typeof testFunc !== "function") {

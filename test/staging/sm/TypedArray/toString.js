@@ -2,12 +2,11 @@
 // This code is governed by the BSD license found in the LICENSE file.
 
 /*---
-includes: [sm/non262.js, sm/non262-shell.js, sm/non262-TypedArray-shell.js, deepEqual.js]
-flags:
-  - noStrict
+includes: [sm/non262-TypedArray-shell.js, propertyHelper.js]
 description: |
   pending
 esid: pending
+features: [Float16Array]
 ---*/
 const TypedArrayPrototype = Object.getPrototypeOf(Int8Array.prototype);
 
@@ -20,11 +19,13 @@ assert.sameValue(TypedArrayPrototype.toString, Array.prototype.toString);
 // The concrete TypedArray prototypes do not have an own "toString" property.
 assert.sameValue(anyTypedArrayConstructors.every(c => !c.hasOwnProperty("toString")), true);
 
-assert.deepEqual(Object.getOwnPropertyDescriptor(TypedArrayPrototype, "toString"), {
+verifyProperty(TypedArrayPrototype, "toString", {
     value: TypedArrayPrototype.toString,
     writable: true,
     enumerable: false,
     configurable: true,
+}, {
+    restore: true
 });
 
 for (let constructor of anyTypedArrayConstructors) {
@@ -79,4 +80,3 @@ for (let constructor of anyTypedArrayConstructors) {
     let {array, expected} = testCases[constructor.name];
     assert.sameValue(new constructor(array).toString(), expected);
 }
-
