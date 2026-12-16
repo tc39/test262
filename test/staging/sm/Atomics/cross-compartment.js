@@ -2,15 +2,13 @@
 // This code is governed by the BSD license found in the LICENSE file.
 
 /*---
-includes: [sm/non262.js, sm/non262-shell.js]
-flags:
-  - noStrict
 description: |
   pending
 esid: pending
+features: [Atomics, SharedArrayBuffer]
 ---*/
 
-const otherGlobal = createNewGlobal();
+const otherGlobal = $262.createRealm().global;
 
 const intArrayConstructors = [
   otherGlobal.Int32Array,
@@ -114,4 +112,3 @@ for (let TA of intArrayConstructors) {
   assert.sameValue(val, 3);
   assert.sameValue(ta[0], 2);
 }
-
