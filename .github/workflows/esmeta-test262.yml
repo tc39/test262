@@ -38,7 +38,7 @@ jobs:
       - name: Decide whether ESMeta is needed
         id: need
         run: |
-          if [ "${{ github.event_name }}" = push ] || [ "${{ steps.changed_tests.outputs.any_changed }}" = true ]; then
+          if [ "${{ github.event_name }}" != 'pull_request' ] || [ "${{ steps.changed_tests.outputs.any_changed }}" = true ]; then
             echo "esmeta=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -54,7 +54,7 @@ jobs:
           key: esmeta-${{ runner.os }}-${{ env.ESMETA_VERSION }}-jdk17
           # On main we only need to know whether the cache exists, not its
           # contents, so don't spend time downloading it.
-          lookup-only: ${{ github.event_name == 'push' }}
+          lookup-only: ${{ github.event_name != 'pull_request' }}
 
       # Java is needed to build ESMeta, or to run it in PRs.
       - name: Setup JDK
@@ -98,9 +98,7 @@ jobs:
           key: ${{ steps.esmeta_cache.outputs.cache-primary-key }}
 
       - name: Run test262
-        if: |
-          github.event_name == 'pull_request' &&
-            steps.changed_tests.outputs.any_changed == 'true'
+        if: github.event_name == 'pull_request' && steps.changed_tests.outputs.any_changed == 'true'
         run: |
           echo 'New or modified test files:'
           for file in ${{ steps.changed_tests.outputs.all_changed_files }}; do
