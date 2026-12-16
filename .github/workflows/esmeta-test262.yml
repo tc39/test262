@@ -19,7 +19,10 @@ jobs:
     env:
       ESMETA_HOME: ${{ github.workspace }}/vendor/esmeta
     steps:
+      # Pushes to main only check or build the ESMeta cache, which doesn't need
+      # the test262 checkout.
       - name: Checkout
+        if: github.event_name == 'pull_request'
         uses: actions/checkout@v7
 
       - name: Identify new or changed tests
@@ -45,7 +48,7 @@ jobs:
       - name: Restore ESMeta build
         id: esmeta_cache
         if: steps.need.outputs.esmeta == 'true'
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: ${{ env.ESMETA_HOME }}
           key: esmeta-${{ runner.os }}-${{ env.ESMETA_VERSION }}-jdk17
@@ -70,7 +73,9 @@ jobs:
       - name: Download ESMeta
         if: steps.need.outputs.esmeta == 'true' && steps.esmeta_cache.outputs.cache-hit != 'true'
         run: |
-          mkdir -p "${ESMETA_HOME}"
+          # A failed cache restore can leave partial files behind, which would
+          # make the clone fail, so start from an empty directory.
+          rm -rf "${ESMETA_HOME}"
           git clone --branch "${ESMETA_VERSION}" --depth 1 https://github.com/es-meta/esmeta.git "${ESMETA_HOME}"
           cd "${ESMETA_HOME}" && git submodule update --init --depth 1
 
@@ -82,6 +87,15 @@ jobs:
           # Build intermediates are not needed to run bin/esmeta; drop them to
           # keep the cache small.
           rm -rf target project/target project/project
+
+      # Save right after building, rather than at the end of the job, so the
+      # build is kept even if the tests below fail.
+      - name: Save ESMeta build
+        if: steps.need.outputs.esmeta == 'true' && steps.esmeta_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.ESMETA_HOME }}
+          key: ${{ steps.esmeta_cache.outputs.cache-primary-key }}
 
       - name: Run test262
         if: |
