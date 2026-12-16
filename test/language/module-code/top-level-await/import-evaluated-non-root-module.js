@@ -5,7 +5,7 @@
 esid: sec-moduleevaluation
 description: >
   Import of an async module that is already evaluated, was not previously used
-  as an entrypoint, and is not in a cycle, and thus has an [[CycleRoot]] that
+  as an entrypoint, and is not in a cycle, and thus has a [[CycleRoot]] that
   refers to itself and an empty [[TopLevelCapability]].
 info: |
      Cyclic Module Record's Evaluate ( )
