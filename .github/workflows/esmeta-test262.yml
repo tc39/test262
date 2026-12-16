@@ -1,44 +1,106 @@
 name: 'esmeta test262'
 
-on: [pull_request]
+on:
+  pull_request:
+  # Also run on main so that the ESMeta build cache is saved in the default
+  # branch's scope. Caches saved by pull_request runs are only visible to that
+  # same PR, so without this every PR would have to build ESMeta from scratch.
+  push:
+    branches:
+      - main
+
+env:
+  ESMETA_VERSION: v0.8.0
 
 jobs:
   esmeta-test262:
     name: 'esmeta test262'
     runs-on: ubuntu-latest
+    env:
+      ESMETA_HOME: ${{ github.workspace }}/vendor/esmeta
     steps:
+      # Pushes to main only check or build the ESMeta cache, which doesn't need
+      # the test262 checkout.
       - name: Checkout
+        if: github.event_name == 'pull_request'
         uses: actions/checkout@v7
-      - name: Setup JDK
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-      - name: Setup SBT
-        uses: sbt/setup-sbt@v1
-        if: ${{ hashFiles('/usr/bin/sbt') == '' }}
-        # https://www.peterbe.com/plog/how-to-run-workflow-step-if-a-file-exists
-      - name: Add to PATH
-        shell: bash
-        run: |
-          echo "ESMETA_HOME=$(pwd)/vendor/esmeta" >> $GITHUB_ENV
-      - name: download esmeta
-        run: |
-          mkdir -p "${ESMETA_HOME}"
-          git clone --branch v0.8.0 --depth 1 https://github.com/es-meta/esmeta.git "${ESMETA_HOME}"
-          cd "${ESMETA_HOME}" && git submodule update --init --depth 1
-      - name: build esmeta
-        working-directory: ${{ env.ESMETA_HOME }}
-        run: sbt assembly
 
       - name: Identify new or changed tests
         id: changed_tests
+        if: github.event_name == 'pull_request'
         uses: tj-actions/changed-files@v47.0.6
         with:
           files: test/
 
-      - name: run test262
-        if: steps.changed_tests.outputs.any_changed == 'true'
+      # Pushes to main build ESMeta if it isn't already cached, so that PRs
+      # can restore it from there.
+      # PRs that touch no tests skip everything below.
+      - name: Decide whether ESMeta is needed
+        id: need
+        run: |
+          if [ "${{ github.event_name }}" = push ] || [ "${{ steps.changed_tests.outputs.any_changed }}" = true ]; then
+            echo "esmeta=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # ESMeta reads the spec and git metadata from $ESMETA_HOME at runtime, so
+      # the whole checkout (with the assembled bin/esmeta jar) is cached rather
+      # than just the jar.
+      - name: Restore ESMeta build
+        id: esmeta_cache
+        if: steps.need.outputs.esmeta == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.ESMETA_HOME }}
+          key: esmeta-${{ runner.os }}-${{ env.ESMETA_VERSION }}-jdk17
+          # On main we only need to know whether the cache exists, not its
+          # contents, so don't spend time downloading it.
+          lookup-only: ${{ github.event_name == 'push' }}
+
+      # Java is needed to build ESMeta, or to run it in PRs.
+      - name: Setup JDK
+        if: |
+          steps.need.outputs.esmeta == 'true' &&
+            (steps.esmeta_cache.outputs.cache-hit != 'true' || github.event_name == 'pull_request')
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup SBT
+        if: steps.need.outputs.esmeta == 'true' && steps.esmeta_cache.outputs.cache-hit != 'true'
+        uses: sbt/setup-sbt@v1
+
+      - name: Download ESMeta
+        if: steps.need.outputs.esmeta == 'true' && steps.esmeta_cache.outputs.cache-hit != 'true'
+        run: |
+          # A failed cache restore can leave partial files behind, which would
+          # make the clone fail, so start from an empty directory.
+          rm -rf "${ESMETA_HOME}"
+          git clone --branch "${ESMETA_VERSION}" --depth 1 https://github.com/es-meta/esmeta.git "${ESMETA_HOME}"
+          cd "${ESMETA_HOME}" && git submodule update --init --depth 1
+
+      - name: Build ESMeta
+        if: steps.need.outputs.esmeta == 'true' && steps.esmeta_cache.outputs.cache-hit != 'true'
+        working-directory: ${{ env.ESMETA_HOME }}
+        run: |
+          sbt assembly
+          # Build intermediates are not needed to run bin/esmeta; drop them to
+          # keep the cache small.
+          rm -rf target project/target project/project
+
+      # Save right after building, rather than at the end of the job, so the
+      # build is kept even if the tests below fail.
+      - name: Save ESMeta build
+        if: steps.need.outputs.esmeta == 'true' && steps.esmeta_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.ESMETA_HOME }}
+          key: ${{ steps.esmeta_cache.outputs.cache-primary-key }}
+
+      - name: Run test262
+        if: |
+          github.event_name == 'pull_request' &&
+            steps.changed_tests.outputs.any_changed == 'true'
         run: |
           echo 'New or modified test files:'
           for file in ${{ steps.changed_tests.outputs.all_changed_files }}; do
