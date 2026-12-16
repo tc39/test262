@@ -60,7 +60,7 @@ info: |
   ...
 
 includes: [atomicsHelper.js, tearing.js]
-features: [TypedArray, Atomics, SharedArrayBuffer]
+features: [TypedArray, Atomics, SharedArrayBuffer, change-array-by-copy]
 ---*/
 
 // Tearing was observed in implementations for |length = 1|.

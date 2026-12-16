@@ -14,12 +14,7 @@ defines:
  * @param test Function to modify the array
  * @param setup Optional setup function
  */
-function testNoTear(
-  TypedArray,
-  length,
-  test,
-  setup = undefined,
-) {
+function testNoTear(TypedArray, length, test, setup) {
   assert.sameValue(typeof TypedArray, "function");
   assert.sameValue(typeof length, "number");
   assert.sameValue(typeof test, "function");
@@ -63,11 +58,11 @@ function testNoTear(
   const OFFSET = SYNC_LENGTH * Int32Array.BYTES_PER_ELEMENT +
                  TYPED_ARRAY.BYTES_PER_ELEMENT;
 
-  // Total byte length of the SharedArrayBuffer. 
+  // Total byte length of the SharedArrayBuffer.
   const SAB_BYTE_LENGTH = OFFSET + LENGTH * TYPED_ARRAY.BYTES_PER_ELEMENT;
 
   // Byte pattern which will be written into the TypedArray.
-  const BYTE_PATTERN = TypedArray.BYTES_PER_ELEMENT === 2 ? 0x1111 : 0x1111_1111;
+  const BYTE_PATTERN = TypedArray.BYTES_PER_ELEMENT === 2 ? 0x1111 : 0x11111111;
 
   // SharedArrayBuffer passed to agents.
   const sab = new SharedArrayBuffer(SAB_BYTE_LENGTH);

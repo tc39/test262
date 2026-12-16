@@ -4,7 +4,7 @@
 /*---
 esid: sec-%typedarray%.prototype.with
 description: >
-  No tearing when creating an Int32Array.
+  No tearing when copying an Int32Array with `with`.
 info: |
   %TypedArray%.prototype.with ( index, value )
   ...
@@ -53,7 +53,7 @@ info: |
   ...
 
 includes: [atomicsHelper.js, tearing.js]
-features: [TypedArray, Atomics, SharedArrayBuffer]
+features: [TypedArray, Atomics, SharedArrayBuffer, change-array-by-copy]
 ---*/
 
 // Tearing was observed in implementations for |length = 3|.
