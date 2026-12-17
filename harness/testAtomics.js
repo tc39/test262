@@ -23,7 +23,7 @@ defines:
  * method of an object used as the index argument for an Atomics method call).
  *
  * @param TA - a TypedArray constructor
- * @param f - the function to call for each (typedArray, getBadIndex)
+ * @param f - the function to call for each (typedArray, makeIndex)
  *   combination
  */
 function testAtomicsIndexRevalidation(TA, f) {
@@ -205,7 +205,7 @@ function testWithAtomicsNonViewValues(f) {
     try {
       f(nonView);
     } catch (e) {
-      e.message += ' (Testing with non-view value ' + nonView + '.)';
+      e.message += ' (Testing with non-view value ' + String(nonView) + '.)';
       throw e;
     }
   }
