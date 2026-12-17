@@ -81,6 +81,10 @@ Iterator.prototype.join
 # https://github.com/tc39/proposal-regexp-buffer-boundaries
 regexp-buffer-boundaries
 
+# AsyncContext
+# https://github.com/tc39/proposal-async-context
+AsyncContext
+
 ## Standard language features
 #
 # Language features that have been included in a published version of the
