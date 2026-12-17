@@ -31,7 +31,7 @@ assert.sameValue(
   "format getter returns the same bound format function"
 );
 
-var otherNumberFormat = new Intl.NumberFormat().format;
+var otherNumberFormat = new Intl.NumberFormat();
 
 assert.notSameValue(
   otherNumberFormat.format,

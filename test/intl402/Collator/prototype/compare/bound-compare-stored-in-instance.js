@@ -31,7 +31,7 @@ assert.sameValue(
   "compare getter returns the same bound compare function"
 );
 
-var otherCollator = new Intl.Collator().compare;
+var otherCollator = new Intl.Collator();
 
 assert.notSameValue(
   otherCollator.compare,

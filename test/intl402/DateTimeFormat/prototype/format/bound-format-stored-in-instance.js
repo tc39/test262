@@ -31,7 +31,7 @@ assert.sameValue(
   "format getter returns the same bound format function"
 );
 
-var otherDateTimeFormat = new Intl.DateTimeFormat().format;
+var otherDateTimeFormat = new Intl.DateTimeFormat();
 
 assert.notSameValue(
   otherDateTimeFormat.format,
