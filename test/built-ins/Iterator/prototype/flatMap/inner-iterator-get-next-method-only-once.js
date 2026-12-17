@@ -54,3 +54,4 @@ assert.sameValue(nextGets, 1);
 
 iterator.next();
 assert.sameValue(nextGets, 1, "next is not read again on the second step");
+assert.sameValue(count, 2, "next is called on each step");
