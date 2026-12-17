@@ -14,6 +14,7 @@ info: |
       i. Set p.[[value]] to value.
       ii. Return M.
   ...
+includes: [nans.js]
 ---*/
 
 var m = new Map([['item', 1]]);
@@ -21,3 +22,10 @@ var m = new Map([['item', 1]]);
 m.set('item', 42);
 assert.sameValue(m.get('item'), 42);
 assert.sameValue(m.size, 1);
+
+var nanMap = new Map();
+NaNs.forEach(function(key, i) {
+  nanMap.set(key, i);
+  assert.sameValue(nanMap.size, 1, 'NaNs[' + i + ']');
+  assert.sameValue(nanMap.get(NaN), i, 'NaNs[' + i + ']');
+});
