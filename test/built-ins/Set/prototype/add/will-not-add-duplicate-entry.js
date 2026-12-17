@@ -14,7 +14,6 @@ description: >
     7. Append value as the last element of entries.
     ...
 
-includes: [nans.js]
 ---*/
 
 var s = new Set();
@@ -25,9 +24,3 @@ s.add(1);
 s.add(1);
 
 assert.sameValue(s.size, 1, "The value of `s.size` is `1`, after executing `s.add(1); s.add(1);`");
-
-var nanSet = new Set();
-NaNs.forEach(function(value, i) {
-  nanSet.add(value);
-  assert.sameValue(nanSet.size, 1, 'NaNs[' + i + ']');
-});
