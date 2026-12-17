@@ -43,6 +43,6 @@ assert.sameValue(result, dt.getTime(), "result is equal to getTime");
 assert.sameValue(dt.getYear(), 1, "date value correctly updated");
 
 assert.sameValue(dt.getHours(), 1, "hours value still intact");
-assert.sameValue(dt.getMinutes(), 2, "minutes value correctly updated");
-assert.sameValue(dt.getSeconds(), 3, "seconds value correctly updated");
-assert.sameValue(dt.getMilliseconds(), 4, "milliseconds value correctly updated");
+assert.sameValue(dt.getMinutes(), 2, "minutes value still intact");
+assert.sameValue(dt.getSeconds(), 3, "seconds value still intact");
+assert.sameValue(dt.getMilliseconds(), 4, "milliseconds value still intact");

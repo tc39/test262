@@ -42,6 +42,6 @@ assert.sameValue(result, dt.getTime(), "result is equal to getTime");
 assert.sameValue(dt.getUTCFullYear(), 1, "date value correctly updated");
 
 assert.sameValue(dt.getUTCHours(), 1, "hours value still intact");
-assert.sameValue(dt.getUTCMinutes(), 2, "minutes value correctly updated");
-assert.sameValue(dt.getUTCSeconds(), 3, "seconds value correctly updated");
-assert.sameValue(dt.getUTCMilliseconds(), 4, "milliseconds value correctly updated");
+assert.sameValue(dt.getUTCMinutes(), 2, "minutes value still intact");
+assert.sameValue(dt.getUTCSeconds(), 3, "seconds value still intact");
+assert.sameValue(dt.getUTCMilliseconds(), 4, "milliseconds value still intact");
