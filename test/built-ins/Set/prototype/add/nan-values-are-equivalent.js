@@ -8,6 +8,9 @@ includes: [nans.js]
 
 var nanSet = new Set();
 NaNs.forEach(function(value, i) {
+  var shouldHave = i > 0;
+  assert.sameValue(nanSet.has(value), shouldHave, 'already present: NaNs[' + i + ']');
   nanSet.add(value);
   assert.sameValue(nanSet.size, 1, 'NaNs[' + i + ']');
+  assert.sameValue(nanSet.has(NaN), true);
 });
