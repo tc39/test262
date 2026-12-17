@@ -10,6 +10,8 @@ property of the JSON-formatted `package.json` file will be incremented. In this
 way, consumers who are transitioning between revisions of Test262 can more
 easily determine the cause of new test failures.
 
+**Note** Some tests are sensitive to line endings. On Windows, a Git configuration of `core.autocrlf = true` may cause unexpected test failures. It is advised to set `core.autocrlf = false` before cloning this repository.
+
 ## Test Execution
 
 Test262 tests are only valid under the runtime environment conditions described
@@ -140,7 +142,7 @@ This must precede any additional text modifications described by test metadata.
 ### Modules
 
 Test262 includes tests for ECMAScript 2015 module code, denoted by the "module"
-metadata flag. Files bearing a name which includes the sequence `_FIXTURE` **MUST NOT** be interpreted as standalone tests; they are intended to be referenced by test files. Realm modifications, including [Test262-Defined Bindings](#test262-defined-bindings) and [Host-Defined Functions](#host-defined-functions), are not applied to code executed from `_FIXTURE` files. See the [**Rules For Module `_FIXTURE` Files** section of CONTRIBUTING.md](https://github.com/tc39/test262/blob/HEAD/CONTRIBUTING.md#rules-for-module-fixturejs-files) for more information.
+metadata flag. Files bearing a name which includes the sequence `_FIXTURE` **MUST NOT** be interpreted as standalone tests; they are intended to be referenced by test files. Realm modifications, including [Test262-Defined Bindings](#test262-defined-bindings) and [Host-Defined Functions](#host-defined-functions), are not applied to code executed from `_FIXTURE` files. See the [**Rules For Module `_FIXTURE` Files** section of CONTRIBUTING.md](https://github.com/tc39/test262/blob/HEAD/CONTRIBUTING.md#rules-for-module-_fixture-files) for more information.
 
 All module specifiers used by Test262 begin with the character sequence `./`.
 The remaining characters should be interpreted as the name of a file within the
@@ -433,5 +435,5 @@ The `locale` attribute allows tests to declare explicit information regarding lo
 
   var ar = new Intl.PluralRules('ar');
   assert.sameValue(ar.select(1), 'one', 'ar.select(1) returns "one"');
-  assert.sameValue(ar.select(2), 'other', 'ar.select(2) returns "two"');
+  assert.sameValue(ar.select(2), 'two', 'ar.select(2) returns "two"');
   ```
