@@ -107,6 +107,6 @@ for (var {locale, caseFirst, resolved} of tests) {
   assert.sameValue(
     resolvedOptions.caseFirst,
     resolved.caseFirst,
-    `Resolved numeric for locale=${locale} with caseFirst=${caseFirst}`
+    `Resolved caseFirst for locale=${locale} with caseFirst=${caseFirst}`
   );
 }
