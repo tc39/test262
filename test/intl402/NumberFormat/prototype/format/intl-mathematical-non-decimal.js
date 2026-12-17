@@ -4,7 +4,7 @@
 /*---
 esid: sec-number-format-functions
 description: >
-  ToIntlMathematicalValue applies "Number value" to the IntlMV value
+  ToIntlMathematicalValue rounds strings via RoundMVResult, but not BigInts
 info: |
   Number Format Functions
 
@@ -34,6 +34,7 @@ info: |
   1. If the decimal representation of n has 20 or fewer significant digits, return 𝔽(n).
   ...
   5. Return 𝔽(chosen).
+features: [BigInt]
 ---*/
 
 var nf = new Intl.NumberFormat();
