@@ -67,11 +67,11 @@ var TemporalHelpers = {
       { era: "am" },
     ],
     ethiopic: [
-      { era: "aa", aliases: ["mundi"] },
-      { era: "am", aliases: ["incar"] },
+      { era: "aa" },
+      { era: "am" },
     ],
     ethioaa: [
-      { era: "aa", aliases: ["mundi"] },
+      { era: "aa" },
     ],
     gregory: [
       { era: "bce", aliases: ["bc"] },
@@ -83,15 +83,7 @@ var TemporalHelpers = {
     indian: [
       { era: "shaka" },
     ],
-    islamic: [
-      { era: "ah" },
-      { era: "bh" },
-    ],
     "islamic-civil": [
-      { era: "bh" },
-      { era: "ah" },
-    ],
-    "islamic-rgsa": [
       { era: "bh" },
       { era: "ah" },
     ],
@@ -116,10 +108,27 @@ var TemporalHelpers = {
       { era: "ap" },
     ],
     roc: [
-      { era: "roc", aliases: ["minguo"] },
-      { era: "broc", aliases: ["before-roc", "minguo-qian"] },
+      { era: "roc" },
+      { era: "broc" },
     ],
   },
+
+
+  /**
+   * Apple's fork of ICU contains code for these calendars, but they are not yet
+   * allowed to be supported in AvailableCalendars. See
+   * https://github.com/tc39/ecma402/blob/main/meetings/notes-2025-12-04.md#datetimeformatconstructor-options-calendar-islamic-fallbackjs-should-allow-other-fallback-values-4677
+   */
+  NotYetSupportedCalendars: [
+    "bangla",
+    "gujarati",
+    "kannada",
+    "marathi",
+    "odia",
+    "tamil",
+    "telugu",
+    "vikram",
+  ],
 
   /*
    * Return the canonical era code.
@@ -1129,6 +1138,8 @@ var TemporalHelpers = {
         "-999999-01-01[u-ca=chinese]",
         "+999999-01-01[u-ca=gregory]",
         "+999999-01-01[u-ca=chinese]",
+        "11-18[?]",
+        "11-18[Bad/IANA/00]",
       ];
     },
 
@@ -1204,6 +1215,7 @@ var TemporalHelpers = {
         "000000",           //   ditto
         "0000-00[UTC]",     //   ditto
         "000000[UTC]",      //   ditto
+        "120000",           //   ditto
         "1314",             // 13 is not a month
         "13-14",            //   ditto
         "1232",             // 32 is not a day
@@ -1211,6 +1223,8 @@ var TemporalHelpers = {
         "0631",             // 31 is not a day in June
         "0000",             // 0 is neither a month nor a day
         "00-00",            //   ditto
+        "1200",             // 0 is not a day
+        "2020-0101",        // Trailing digits after YearMonth 2020-01
       ];
     },
 
@@ -1227,6 +1241,8 @@ var TemporalHelpers = {
         "1976-11[FOO=bar]",
         "+999999-01",
         "-999999-01",
+        "1976-11[?]",
+        "1976-11[Bad/IANA/00]",
       ];
     },
 
