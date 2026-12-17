@@ -12,6 +12,7 @@ info: |
     5. Let y be ? ToIntlMathematicalValue(end).
     6. Return ? ResolvePluralRange(pr, x, y).
 locale: [en, fr, pl, zh]
+features: [Intl.NumberFormat-v3]
 ---*/
 
 // Sample locales with different allowed plural categories.

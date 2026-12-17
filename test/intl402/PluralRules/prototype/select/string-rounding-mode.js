@@ -11,6 +11,7 @@ info: |
     3. Let n be ? ToIntlMathematicalValue(value).
     4. Return ResolvePlural(pr, n).[[PluralCategory]].
 locale: [en]
+features: [Intl.NumberFormat-v3]
 ---*/
 
 const plCeil = new Intl.PluralRules("en", {

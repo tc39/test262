@@ -11,6 +11,7 @@ info: |
     3. Let n be ? ToIntlMathematicalValue(value).
     4. Return ResolvePlural(pr, n).[[PluralCategory]].
 locale: [en, fr, pl, zh]
+features: [BigInt]
 ---*/
 
 // Sample locales with different allowed plural categories.
