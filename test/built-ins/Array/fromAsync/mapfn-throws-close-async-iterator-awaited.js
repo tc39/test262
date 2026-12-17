@@ -20,18 +20,14 @@ includes: [asyncHelpers.js]
 features: [Array.fromAsync]
 ---*/
 
-const order = [];
+let resolveReturn;
 const iterator = {
   next() {
     return Promise.resolve({ value: 1, done: false });
   },
   return() {
-    order.push("return called");
     return new Promise((resolve) => {
-      Promise.resolve().then(() => {
-        order.push("return settled");
-        resolve({ done: true });
-      });
+      resolveReturn = resolve;
     });
   },
   [Symbol.asyncIterator]() {
@@ -40,11 +36,26 @@ const iterator = {
 };
 
 asyncTest(async () => {
+  let settled = false;
+  const resultPromise = Array.fromAsync(iterator, () => {
+    throw new Test262Error("mapfn throws");
+  });
+  resultPromise.then(() => { settled = true; }, () => { settled = true; });
+
+  // spin a bit to make sure resultPromise would have time to settle if it was not awaiting the .return()
+  for (let i = 0; i < 10; i++) {
+    await 0;
+  }
+
+  assert.sameValue(typeof resolveReturn, "function", "return() should have been called");
+  assert.sameValue(settled, false, "fromAsync must not settle until the promise from return() settles");
+
+  resolveReturn({});
+
   await assert.throwsAsync(
     Test262Error,
-    () => Array.fromAsync(iterator, () => { throw new Test262Error("mapfn throws"); }),
-    "mapfn throwing should cause fromAsync to reject"
+    () => resultPromise,
+    "fromAsync should reject with the mapfn error once return() settles"
   );
-  order.push("fromAsync rejected");
-  assert.compareArray(order, ["return called", "return settled", "fromAsync rejected"]);
+  assert(settled, "fromAsync should have settled");
 });
