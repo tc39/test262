@@ -7,7 +7,7 @@ description: Era names are matched case-sensitively
 features: [Temporal, Intl.Era-monthcode]
 ---*/
 
-const calendarsWithEras = [
+const calendarsWithCaseInvalidEras = [
   { calendar: "buddhist", era: "BE" },
   { calendar: "coptic", era: "aM" },
   { calendar: "ethioaa", era: "Aa" },
@@ -26,7 +26,7 @@ const calendarsWithEras = [
   { calendar: "japanese", era: "aD" },
 ];
 
-for (const { calendar, era } of calendarsWithEras) {
+for (const { calendar, era } of calendarsWithCaseInvalidEras) {
   assert.throws(
     RangeError,
     () =>
