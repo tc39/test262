@@ -28,7 +28,8 @@ testWithBigIntTypedArrayConstructors(function(TA) {
     "1.0",
     "+1",
     "1000000000000000000000",
-    "0.0000001"
+    "0.0000001",
+    "-00"
   ];
 
   keys.forEach((key) => {
