@@ -4,8 +4,8 @@
  */
 
 /*---
-flags:
-  - noStrict
+includes: [asyncHelpers.js]
+flags: [noStrict, async]
 description: |
   Handle infinite recursion
 info: bugzilla.mozilla.org/show_bug.cgi?id=622167
@@ -26,6 +26,7 @@ try
 }
 catch(e) { }
 
+var gcPromise;
 var r;
 function* f()
 {
@@ -44,9 +45,15 @@ function test()
     }
     catch (e)
     {
-      $262.gc();
+      // Invoke GC after the synchronous generator recursion has unwound.
+      gcPromise = Promise.resolve().then(async function() {
+        await $262.gc();
+      });
     }
   }
   foopy();
 }
-test();
+asyncTest(async function() {
+  test();
+  await gcPromise;
+});

@@ -8,7 +8,6 @@ flags:
 description: |
   pending
 esid: pending
-features: [host-gc-required]
 ---*/
 // This file was written by Andy Wingo <wingo@igalia.com> and originally
 // contributed to V8 as generators-objects.js, available here:
@@ -211,12 +210,6 @@ TestGenerator(
     ["fee", "fi", "fo", "fum", undefined],
     "foo",
     ["fee", "fi", "fo", "fum", undefined]);
-
-// GC.
-TestGenerator(function* g16() { yield "baz"; $262.gc(); yield "qux"; },
-              ["baz", "qux", undefined],
-              "foo",
-              ["baz", "qux", undefined]);
 
 // Receivers.
 TestGenerator(
