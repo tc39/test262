@@ -4,12 +4,16 @@
  */
 
 /*---
+flags: [async]
+includes: [asyncHelpers.js]
 description: |
   pending
 esid: pending
 features: [host-gc-required]
 ---*/
-var x = {}, h = new WeakMap;
-h.set(x, null);
-$262.gc();
 
+asyncTest(async function() {
+  var x = {}, h = new WeakMap;
+  h.set(x, null);
+  await $262.gc();
+});

@@ -4,6 +4,8 @@
  */
 
 /*---
+flags: [async]
+includes: [asyncHelpers.js]
 description: |
   pending
 esid: pending
@@ -20,8 +22,9 @@ for (var i = 3; i < 20; i++)
     delete obj['x' + i];  // add to freelist
 delete obj.g;  // must update lastProp->freeslot, to avoid assertion
 
-// extra junk to try to hit the assertion, if freeslot is not updated
-$262.gc();
-obj.d = 3;
-obj.e = 4;
-
+asyncTest(async function() {
+  // extra junk to try to hit the assertion, if freeslot is not updated
+  await $262.gc();
+  obj.d = 3;
+  obj.e = 4;
+});
