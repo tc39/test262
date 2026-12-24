@@ -18,14 +18,14 @@ flags: [noStrict]
 
 var result;
 
-[1].find(function(kValue, k, O) {
+[1].findIndex(function(kValue, k, O) {
   result = this;
 });
 
 assert.sameValue(result, this);
 
 var o = {};
-[1].find(function() {
+[1].findIndex(function() {
   result = this;
 }, o);
 
