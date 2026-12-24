@@ -25,7 +25,7 @@ if (typeof ArrayBuffer !== "undefined") {
 
   if (testable) {
     // Cover both 1 and more than 1 bytes per element.
-    var ctors = [Uint8Array, Uint32Array];
+    let ctors = [Uint8Array, Uint32Array];
     for (var i = 0; i < ctors.length; i++) {
       var ctor = ctors[i];
       var label = ctor.name + " resized from 2 to 4 elements";
