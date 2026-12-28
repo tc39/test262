@@ -28,11 +28,15 @@ function f() {
 
   checkFormatOfAssertionMessage(() => {
     assert.compareArray(arguments, [], 'arguments and []');
-  }, 'Actual [0, a, undefined] and expected [] should have the same contents. arguments and []');
+  }, 'Actual [0, a, undefined] and expected [] should have the same contents. ' +
+     'Arrays agree up to index 0. Lengths differ: actual length 3, ' +
+     'expected length 0. arguments and []');
 
   checkFormatOfAssertionMessage(() => {
     assert.compareArray([], arguments, '[] and arguments');
-  }, 'Actual [] and expected [0, a, undefined] should have the same contents. [] and arguments');
+  }, 'Actual [] and expected [0, a, undefined] should have the same contents. ' +
+     'Arrays agree up to index 0. Lengths differ: actual length 0, ' +
+     'expected length 3. [] and arguments');
 }
 
 f(...fixture);

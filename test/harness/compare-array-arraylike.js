@@ -27,8 +27,12 @@ assert.compareArray([0, 'a', undefined], fixture);
 
 checkFormatOfAssertionMessage(() => {
   assert.compareArray(fixture, [], 'fixture and []');
-}, 'Actual [0, a, undefined] and expected [] should have the same contents. fixture and []');
+}, 'Actual [0, a, undefined] and expected [] should have the same contents. ' +
+   'Arrays agree up to index 0. Lengths differ: actual length 3, ' +
+   'expected length 0. fixture and []');
 
 checkFormatOfAssertionMessage(() => {
   assert.compareArray([], fixture, '[] and fixture');
-}, 'Actual [] and expected [0, a, undefined] should have the same contents. [] and fixture');
+}, 'Actual [] and expected [0, a, undefined] should have the same contents. ' +
+   'Arrays agree up to index 0. Lengths differ: actual length 0, ' +
+   'expected length 3. [] and fixture');
