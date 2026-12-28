@@ -10,7 +10,7 @@ on:
       - main
 
 env:
-  ESMETA_VERSION: v0.8.0
+  ESMETA_VERSION: v0.8.2
 
 jobs:
   esmeta-test262:
@@ -24,30 +24,6 @@ jobs:
       - name: Checkout
         if: github.event_name == 'pull_request'
         uses: actions/checkout@v7
-<<<<<<< HEAD
-=======
-      - name: Setup JDK
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-      - name: Setup SBT
-        uses: sbt/setup-sbt@v1
-        if: ${{ hashFiles('/usr/bin/sbt') == '' }}
-        # https://www.peterbe.com/plog/how-to-run-workflow-step-if-a-file-exists
-      - name: Add to PATH
-        shell: bash
-        run: |
-          echo "ESMETA_HOME=$(pwd)/vendor/esmeta" >> $GITHUB_ENV
-      - name: download esmeta
-        run: |
-          mkdir -p "${ESMETA_HOME}"
-           git clone --branch v0.8.2 --depth 1 https://github.com/es-meta/esmeta.git "${ESMETA_HOME}"
-          cd "${ESMETA_HOME}" && git submodule update --init --depth 1
-      - name: build esmeta
-        working-directory: ${{ env.ESMETA_HOME }}
-        run: sbt assembly
->>>>>>> f33d022720 (Fetch esmeta from main)
 
       - name: Identify new or changed tests
         id: changed_tests
