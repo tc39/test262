@@ -160,7 +160,25 @@ assert.compareArray = function (actual, expected, message) {
   if (result) return;
 
   var format = compareArray.format;
-  assert(false, "Actual " + format(actual) + " and expected " + format(expected) + " should have the same contents. " + String(message));
+  var detail = "";
+  var commonLength = Math.min(actual.length, expected.length);
+  for (var i = 0; i < commonLength; i++) {
+    if (!assert._isSameValue(actual[i], expected[i])) {
+      detail += " First difference at index " + i + ": actual " +
+        assert._toString(actual[i]) + ", expected " +
+        assert._toString(expected[i]) + ".";
+      break;
+    }
+  }
+  if (actual.length !== expected.length) {
+    if (detail === "" && commonLength >= 0) {
+      detail += " Arrays agree up to index " + commonLength + ".";
+    }
+    detail += " Lengths differ: actual length " + actual.length +
+      ", expected length " + expected.length + ".";
+  }
+  var suffix = message === "" ? "" : " " + String(message);
+  assert(false, "Actual " + format(actual) + " and expected " + format(expected) + " should have the same contents." + detail + suffix);
 };
 
 function compareArray(a, b) {
