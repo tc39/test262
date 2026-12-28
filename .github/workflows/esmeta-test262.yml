@@ -10,7 +10,7 @@ on:
       - main
 
 env:
-  ESMETA_VERSION: v0.8.0
+  ESMETA_VERSION: v0.8.2
 
 jobs:
   esmeta-test262:
