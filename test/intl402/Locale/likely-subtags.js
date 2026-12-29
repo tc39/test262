@@ -32,16 +32,16 @@ const testDataMaximal = {
     "it-Kana-CA": "it-Kana-CA",
 
     // Undefined primary language.
-    "und": "en-Latn-US",
+    // Starting with CLDR 50, only und-<script> and und-<region> expand...
+    "und": "und",
     "und-Thai": "th-Thai-TH",
-    "und-419": "es-Latn-419",
-    "und-150": "en-Latn-150",
     "und-AT": "de-Latn-AT",
     "und-Cyrl-RO": "bg-Cyrl-RO",
-
-    // Before CLDR 44, "und" primary language subtag was left unchanged in some
-    // cases. Starting with CLDR 44, the "und" language subtag is always replaced.
-    "und-AQ": "en-Latn-AQ",
+    // ... metaregions don't expand (expect for und-419)...
+    "und-419": "es-Latn-419",
+    "und-150": "und-150",
+    // ...and uninhabited regions cannot expand to anything.
+    "und-AQ": "und-AQ",
 };
 
 const testDataMinimal = {
