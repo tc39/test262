@@ -41,7 +41,7 @@ const testDataMaximal = {
     "und-419": "es-Latn-419",
     "und-150": "und-150",
     // ...and uninhabited regions cannot expand to anything.
-    "und-AQ": "en-Latn-AQ",
+    "und-AQ": "und-AQ",
 };
 
 const testDataMinimal = {
